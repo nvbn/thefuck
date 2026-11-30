@@ -1,5 +1,6 @@
-flake8
-pytest
+flake8<6
+pycodestyle>=2.11,<2.12
+pytest<9
 mock
 pytest-mock
 wheel
