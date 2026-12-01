@@ -31,6 +31,7 @@ jobs:
       - name: Install The Fuck with all dependencies
         if: steps.cache-deps.outputs.cache-hit != 'true'
         run: |
+	  pip install 'setuptools<70'
           pip install -Ur requirements.txt coveralls
           python setup.py develop
       - name: Lint
