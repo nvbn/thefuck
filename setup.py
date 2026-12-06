@@ -2,7 +2,6 @@
 from setuptools import setup, find_packages
 import sys
 import os
-import fastentrypoints
 
 
 if os.environ.get('CONVERT_README'):
