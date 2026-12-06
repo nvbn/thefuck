@@ -12,10 +12,11 @@ if os.environ.get('CONVERT_README'):
 else:
     long_description = ''
 
+MIN_PYTHON = (3, 10)
 version = sys.version_info[:2]
-if version < (3, 5):
-    print('thefuck requires Python version 3.5 or later' +
-          ' ({}.{} detected).'.format(*version))
+if version < MIN_PYTHON:
+    print('thefuck requires Python version {}.{} or later' +
+          ' ({}.{} detected).'.format(*MIN_PYTHON, *version))
     sys.exit(-1)
 
 VERSION = '3.32'
