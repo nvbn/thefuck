@@ -19,7 +19,7 @@ if version < MIN_PYTHON:
           ' ({}.{} detected).'.format(*MIN_PYTHON, *version))
     sys.exit(-1)
 
-VERSION = '3.32'
+VERSION = '3.33'
 
 install_requires = ['psutil', 'colorama', 'six']
 extras_require = {':python_version>"2.7"': ['decorator', 'pyte'],
