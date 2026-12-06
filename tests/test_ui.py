@@ -62,9 +62,16 @@ class TestSelectCommand(object):
         return [CorrectedCommand('ls', None, 100),
                 CorrectedCommand('cd', None, 100)]
 
-    def test_without_commands(self, capsys):
+    @pytest.mark.parametrize('alias, expected', [
+        ('fuck', 'No fucks given'),
+        ('shit', "Don't give a shit"),
+        ('damn', 'Frankly my dear, I don\'t give a damn'),
+        ('thefuck', 'Nothing found'),
+    ])
+    def test_without_commands(self, capsys, mocker, alias, expected):
+        mocker.patch('thefuck.ui.get_alias', return_value=alias)
         assert ui.select_command(iter([])) is None
-        assert capsys.readouterr() == ('', 'No fucks given\n')
+        assert capsys.readouterr() == ('', expected + '\n')
 
     def test_without_confirmation(self, capsys, commands, settings):
         settings.require_confirmation = False

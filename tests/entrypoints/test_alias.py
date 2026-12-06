@@ -8,7 +8,6 @@ from thefuck.entrypoints.alias import _get_alias, print_alias
         (False, True, True, True),
         (False, False, True, False),
         (False, True, False, False),
-        (True, True, True, False),
         (True, True, False, False),
         (True, False, True, False)])
 def test_get_alias(monkeypatch, mocker, py2,

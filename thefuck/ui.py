@@ -70,8 +70,16 @@ def select_command(corrected_commands):
     try:
         selector = CommandSelector(corrected_commands)
     except NoRuleMatched:
-        logs.failed('No fucks given' if get_alias() == 'fuck'
-                    else 'Nothing found')
+        alias = get_alias()
+        if alias == 'fuck':
+            message = 'No fucks given'
+        elif alias == 'shit':
+            message = 'Don\'t give a shit'
+        elif alias == 'damn':
+            message = 'Frankly my dear, I don\'t give a damn'
+        else:
+            message = 'Nothing found'
+        logs.failed(message)
         return
 
     if not settings.require_confirmation:
