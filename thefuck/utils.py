@@ -4,6 +4,7 @@ import pickle
 import re
 import shelve
 import sys
+import dbm
 from decorator import decorator
 from difflib import get_close_matches as difflib_get_close_matches
 from functools import wraps
@@ -13,7 +14,6 @@ from .system import Path
 
 DEVNULL = open(os.devnull, 'w')
 
-import dbm
 shelve_open_error = dbm.error
 
 
