@@ -65,6 +65,7 @@ class TestSelectCommand(object):
     @pytest.mark.parametrize('alias, expected', [
         ('fuck', 'No fucks given'),
         ('shit', "Don't give a shit"),
+        ('damn', 'Frankly my dear, I don\'t give a damn'),
         ('thefuck', 'Nothing found'),
     ])
     def test_without_commands(self, capsys, mocker, alias, expected):

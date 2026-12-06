@@ -75,6 +75,8 @@ def select_command(corrected_commands):
             message = 'No fucks given'
         elif alias == 'shit':
             message = 'Don\'t give a shit'
+        elif alias == 'damn':
+            message = 'Frankly my dear, I don\'t give a damn'
         else:
             message = 'Nothing found'
         logs.failed(message)
