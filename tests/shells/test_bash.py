@@ -47,6 +47,25 @@ class TestBash(object):
                                        'la': 'ls -A',
                                        'll': 'ls -alF'}
 
+    def test_get_aliases_multiline(self, shell):
+        # this is how bash prints an alias whose value spans several lines
+        os.environ['TF_SHELL_ALIASES'] = (
+            'alias greet=\'\n'
+            'local name=world\n'
+            'echo hi\'\n'
+            'alias reset_ifs=\'\n'
+            'IFS=\n'
+            'echo done\'\n'
+            'alias ll=\'ls -alF\'')
+        assert shell.get_aliases() == {
+            'greet': '\nlocal name=world\necho hi',
+            'reset_ifs': '\nIFS=\necho done',
+            'll': 'ls -alF'}
+
+    def test_get_aliases_empty_value(self, shell):
+        os.environ['TF_SHELL_ALIASES'] = 'alias e=\nalias ll=\'ls -alF\''
+        assert shell.get_aliases() == {'e': '', 'll': 'ls -alF'}
+
     def test_app_alias(self, shell):
         assert 'fuck () {' in shell.app_alias('fuck')
         assert 'FUCK () {' in shell.app_alias('FUCK')
