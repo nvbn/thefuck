@@ -55,13 +55,25 @@ class Bash(Generic):
 
     def _parse_alias(self, alias):
         name, value = alias.replace('alias ', '', 1).split('=', 1)
-        if value[0] == value[-1] == '"' or value[0] == value[-1] == "'":
+        if len(value) > 1 and value[0] == value[-1] in ('"', "'"):
             value = value[1:-1]
         return name, value
 
+    def _split_aliases(self, raw):
+        # `alias` prints a multi-line alias across several lines, so a
+        # line that doesn't start with "alias " belongs to the previous one.
+        aliases = []
+        for line in raw.split('\n'):
+            if line.startswith('alias ') or not aliases:
+                aliases.append(line)
+            else:
+                aliases[-1] += '\n' + line
+        return aliases
+
     @memoize
     def get_aliases(self):
-        raw_aliases = os.environ.get('TF_SHELL_ALIASES', '').split('\n')
+        raw_aliases = self._split_aliases(
+            os.environ.get('TF_SHELL_ALIASES', ''))
         return dict(self._parse_alias(alias)
                     for alias in raw_aliases if alias and '=' in alias)
 
