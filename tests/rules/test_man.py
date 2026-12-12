@@ -33,6 +33,8 @@ def test_not_match(command):
     (Command('man -s 3 read', ''), 'man -s 2 read'),
     (Command('man python3', 'No manual entry for python3\n'),
      ['python3 --help']),
+    (Command('man 2to3', 'No manual entry for 2to3\n'), ['2to3 --help']),
+    (Command('man 3', ''), ['man 3 3', 'man 2 3', '3 --help']),
     (Command('man gcc-13', 'No manual entry for gcc-13\n'),
      ['gcc-13 --help']),
     (Command('man python3', ''),
