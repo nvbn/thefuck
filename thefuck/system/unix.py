@@ -3,7 +3,10 @@ import sys
 import tty
 import termios
 import colorama
-from distutils.spawn import find_executable
+try:
+    from shutil import which as find_executable  # Python 3.3+
+except ImportError:
+    from distutils.spawn import find_executable  # Python 2
 from .. import const
 
 init_output = colorama.init

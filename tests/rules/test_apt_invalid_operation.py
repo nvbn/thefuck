@@ -2,9 +2,10 @@ from io import BytesIO
 import pytest
 from thefuck.types import Command
 from thefuck.rules.apt_invalid_operation import match, get_new_command, \
-    _get_operations
+    _get_operations, known_operations
 
 invalid_operation = 'E: Invalid operation {}'.format
+new_invalid_operation = 'Error: Invalid operation {}'.format
 apt_help = b'''apt 1.0.10.2ubuntu1 for amd64 compiled on Oct  5 2015 15:55:05
 Usage: apt [options] command
 
@@ -115,9 +116,37 @@ new_apt_get_operations = ['update', 'upgrade', 'install', 'remove', 'purge',
                           'build-dep', 'clean', 'autoclean', 'check',
                           'source', 'download', 'changelog']
 
+modern_apt_help = b'''apt 2.4.8 (amd64)
+Usage: apt [options] command
+
+apt is a commandline package manager and provides commands for
+searching and managing as well as querying information about packages.
+
+Most used commands:
+  list - list packages based on package names
+  search - search in package descriptions
+  show - show package details
+  install - install packages
+  reinstall - reinstall packages
+  remove - remove packages
+  autoremove - Remove automatically all installed packages that are no longer needed
+  update - update list of available packages
+  upgrade - upgrade the system by installing/upgrading packages
+  full-upgrade - upgrade the system by removing/installing/upgrading packages
+  edit-sources - edit the source information file
+  satisfy - satisfy dependency strings
+
+See apt(8) for more information about the available commands
+and configuration options.
+'''
+modern_apt_operations = ['list', 'search', 'show', 'install', 'reinstall',
+                         'remove', 'autoremove', 'update', 'upgrade',
+                         'full-upgrade', 'edit-sources', 'satisfy']
+
 
 @pytest.mark.parametrize('script, output', [
     ('apt', invalid_operation('saerch')),
+    ('apt', new_invalid_operation('instal')),
     ('apt-get', invalid_operation('isntall')),
     ('apt-cache', invalid_operation('rumove'))])
 def test_match(script, output):
@@ -143,12 +172,18 @@ def set_help(mocker):
 
 @pytest.mark.parametrize('app, help_text, operations', [
     ('apt', apt_help, apt_operations),
+    ('apt', modern_apt_help, modern_apt_operations),
     ('apt-get', apt_get_help, apt_get_operations),
     ('apt-get', new_apt_get_help, new_apt_get_operations)
 ])
 def test_get_operations(set_help, app, help_text, operations):
     set_help(help_text)
     assert _get_operations(app) == operations
+
+
+def test_get_operations_with_unknown_help_format(set_help):
+    set_help(b'apt 3.0.0 (amd64)\nBasic commands: list, search, install\n')
+    assert _get_operations('apt') == known_operations
 
 
 @pytest.mark.parametrize('script, output, help_text, result', [
@@ -158,6 +193,8 @@ def test_get_operations(set_help, app, help_text, operations):
      apt_help, 'apt search vim'),
     ('apt uninstall vim', invalid_operation('uninstall'),
      apt_help, 'apt remove vim'),
+    ('sudo apt instal cowsay', new_invalid_operation('instal'),
+     modern_apt_help, 'sudo apt install cowsay'),
 ])
 def test_get_new_command(set_help, output, script, help_text, result):
     set_help(help_text)
