@@ -14,6 +14,7 @@ class TestGetRawCommand(object):
                           command=['sl'])
         assert _get_raw_command(known_args) == ['sl']
 
+    @pytest.mark.usefixtures('no_memoize')
     @pytest.mark.parametrize('history, result', [
         ('git br', 'git br'),
         ('git br\nfcuk', 'git br'),

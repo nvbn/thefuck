@@ -296,9 +296,12 @@ cache.disabled = False
 
 def get_installation_version():
     try:
-        from importlib.metadata import version
+        from importlib.metadata import PackageNotFoundError, version
 
-        return version('thefuck')
+        try:
+            return version('thefuck')
+        except PackageNotFoundError:
+            return 'unknown'
     except ImportError:
         import pkg_resources
 
