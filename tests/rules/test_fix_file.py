@@ -43,6 +43,11 @@ a.sh:2: command not found: foo
 a.sh: line 2: foo: command not found
 """),
 
+    FixFileTest('sh a.sh', 'a.sh', 1, None, """
+/bin/sh: line 1: foo: command not found
+a.sh: line 1: bar: command not found
+"""),
+
     FixFileTest('rustc a.rs', 'a.rs', 2, 5, """
 a.rs:2:5: 2:6 error: unexpected token: `+`
 a.rs:2     +
@@ -170,6 +175,16 @@ E       NameError: name 'mocker' is not defined
 /home/thefuck/tests/rules/test_fix_file.py:218: NameError
 """),
 )
+
+
+@pytest.mark.parametrize('shell', ['/bin/sh', '/usr/local/bin/bash',
+                                   '/nix/store/bash-5.2/bin/sh'])
+@pytest.mark.usefixtures('no_memoize')
+def test_ignore_shell_diagnostic(mocker, monkeypatch, shell):
+    mocker.patch('os.path.isfile', return_value=True)
+    monkeypatch.setenv('EDITOR', 'dummy_editor')
+    output = '{}: line 1: pacmn: command not found'.format(shell)
+    assert not match(Command('pacmn', output))
 
 
 @pytest.mark.parametrize('test', tests)

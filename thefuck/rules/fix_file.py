@@ -23,8 +23,8 @@ patterns = (
     '^lua: {file}:{line}:',
     # fish:
     '^{file} \\(line {line}\\):',
-    # bash, sh, ssh:
-    '^{file}: line {line}: ',
+    # With sh -c, a line number can refer to the shell itself, not a script.
+    r'^(?!/(?:[^:\n]+/)?bin/(?:ba)?sh:){file}: line {line}: ',
     # cargo, clang, gcc, go, pep8, rustc:
     '^{file}:{line}:{col}',
     # ghc, make, ruby, zsh:
