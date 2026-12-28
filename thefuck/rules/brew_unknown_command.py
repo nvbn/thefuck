@@ -70,13 +70,13 @@ def match(command):
                          'Unknown command' in command.output)
 
     if is_proper_command:
-        broken_cmd = re.findall(r'Error: Unknown command: ([a-z]+)',
+        broken_cmd = re.findall(r'Error: (?:Invalid usage: )?Unknown command: (?:brew )?([\w-]+)',
                                 command.output)[0]
         return bool(get_closest(broken_cmd, _brew_commands()))
     return False
 
 
 def get_new_command(command):
-    broken_cmd = re.findall(r'Error: Unknown command: ([a-z]+)',
+    broken_cmd = re.findall(r'Error: (?:Invalid usage: )?Unknown command: (?:brew )?([\w-]+)',
                             command.output)[0]
     return replace_command(command, broken_cmd, _brew_commands())
