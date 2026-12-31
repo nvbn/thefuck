@@ -23,7 +23,14 @@ def test_is_arg_url(script):
     assert is_arg_url(Command(script, ''))
 
 
-@pytest.mark.parametrize('script', ['open foo', 'open bar.txt', 'open egg.doc'])
+@pytest.mark.parametrize('script', [
+    'open foo', 'open bar.txt', 'open egg.doc',
+    'open http://foo.com',
+    'open https://foo.com',
+    'open ftp://foo.com',
+    'xdg-open http://foo.com',
+    'gnome-open https://foo.com',
+    'kde-open https://foo.com'])
 def test_not_is_arg_url(script):
     assert not is_arg_url(Command(script, ''))
 
