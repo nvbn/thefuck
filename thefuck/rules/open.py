@@ -10,6 +10,8 @@ from thefuck.utils import eager, for_app
 
 
 def is_arg_url(command):
+    if '://' in command.script:
+        return False
     return ('.com' in command.script or
             '.edu' in command.script or
             '.info' in command.script or
