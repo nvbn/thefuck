@@ -5,7 +5,9 @@ from thefuck.types import Command
 
 @pytest.mark.parametrize('script, output', [
     ('git help st', "`git st' is aliased to `status'"),
-    ('git help ds', "`git ds' is aliased to `diff --staged'")])
+    ('git help ds', "`git ds' is aliased to `diff --staged'"),
+    ('git help st', "'git st' is aliased to 'status'"),
+    ('git help ds', "'git ds' is aliased to 'diff --staged'")])
 def test_match(script, output):
     assert match(Command(script, output))
 
@@ -19,6 +21,8 @@ def test_not_match(script, output):
 
 @pytest.mark.parametrize('script, output, new_command', [
     ('git help st', "`git st' is aliased to `status'", 'git help status'),
-    ('git help ds', "`git ds' is aliased to `diff --staged'", 'git help diff')])
+    ('git help ds', "`git ds' is aliased to `diff --staged'", 'git help diff'),
+    ('git help st', "'git st' is aliased to 'status'", 'git help status'),
+    ('git help ds', "'git ds' is aliased to 'diff --staged'", 'git help diff')])
 def test_get_new_command(script, output, new_command):
     assert get_new_command(Command(script, output)) == new_command
