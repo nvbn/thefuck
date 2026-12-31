@@ -1,3 +1,4 @@
+import re
 from thefuck.specific.git import git_support
 
 
@@ -8,5 +9,7 @@ def match(command):
 
 @git_support
 def get_new_command(command):
-    aliased = command.output.split('`', 2)[2].split("'", 1)[0].split(' ', 1)[0]
-    return 'git help {}'.format(aliased)
+    aliased = re.findall(r"is aliased to [`']([^`']+)", command.output)
+    if not aliased:
+        return []
+    return 'git help {}'.format(aliased[0].split(' ', 1)[0])
