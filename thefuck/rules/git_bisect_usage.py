@@ -11,6 +11,11 @@ def match(command):
 
 @git_support
 def get_new_command(command):
-    broken = re.findall(r'git bisect ([^ $]*).*', command.script)[0]
-    usage = re.findall(r'usage: git bisect \[([^\]]+)\]', command.output)[0]
+    broken_matches = re.findall(r'git bisect ([^ $]*).*', command.script)
+    usage_matches = re.findall(r'usage: git bisect \[([^\]]+)\]',
+                               command.output)
+    if not broken_matches or not broken_matches[0] or not usage_matches:
+        return []
+    broken = broken_matches[0]
+    usage = usage_matches[0]
     return replace_command(command, broken, usage.split('|'))

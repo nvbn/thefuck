@@ -28,3 +28,10 @@ def test_not_match(script):
 def test_get_new_command(output, script, new_cmd):
     new_cmd = ['git bisect %s' % cmd for cmd in new_cmd]
     assert get_new_command(Command(script, output)) == new_cmd
+
+@pytest.mark.parametrize('script', ['git bisect', 'git bisect '])
+def test_get_new_command_bare_command(output, script):
+    assert get_new_command(Command(script, output)) == []
+
+
+
